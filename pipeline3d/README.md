@@ -1,0 +1,33 @@
+# ZukBlip 3D animated Shorts (Blender, CPU) — daily workflow
+
+Setup (fresh session):
+  git clone https://github.com/juraevmuslimbek79-png/zukblip-media /home/claude/zukblip-media
+  cp -r /home/claude/zukblip-media/pipeline3d /home/claude/bl      # scripts use absolute /home/claude/bl paths
+  pip install bpy --break-system-packages   (Blender 5.x python module; Cycles CPU)
+  pip install opencv-python-headless pillow numpy scipy --break-system-packages ; ffmpeg must exist
+  Fonts/VO/audio tools live in /home/claude/zukblip-media/pipeline (vo_build2.py, sfxlib.py, Poppins-Bold.ttf).
+
+Assets (license-clean): assets/sky.hdr (Poly Haven CC0), assets/tex/* (Poly Haven CC0: cobblestone, red brick,
+plaster, aerial grass, forest ground), assets/mdl/* (Poly Haven CC0 crates/barrels/lantern),
+assets/kv2 = "KV-2 heavy tank 1940" by Comrade1280, CC-BY 4.0 -> ALWAYS credit in the description when used.
+More CC0 assets: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/<slug>/<slug>_<diff|nor_gl|rough>_1k.jpg
+and Models/gltf/1k/<slug>/<slug>_1k.gltf (+ textures at Models/jpg/1k/<slug>/<file>). Do NOT use assets without a clear license.
+
+Per video (one per day):
+ 1. Topic: true, checkable history/engineering story, US audience, title formula "Why He/They <weird thing> <number>".
+    No politics/sensitive topics, no gore, no real-person mockery. Web-search and verify every fact. Check posted.json (no repeats).
+ 2. Script 8-9 short English lines, 2nd person ("Imagine you're..."), hook first line, last line ends "Subscribe for more crazy history."
+ 3. VO: Speko audio_synthesize, voice "Puck", constraints.allowedProviders.tts ["google"], instructions "Energetic, gripping YouTube Shorts storyteller", one call per line;
+    then in /home/claude/zukblip-media/pipeline: VO_DIR=<blob dir> python3 vo_build2.py v/<name> "<comma-separated wav names>" '<json list of lines>'
+    then python3 aud_simple.py <name>  (copy from pipeline3d if missing) -> v/<name>/out/mix.wav
+ 4. Scene: write anim_<name>.py modelled on anim.py (exec animbase.py; scene builders in plates.py style: pbr(), flat(), box(), prism(),
+    kv2(), trees_row(), tufts(), billboard characters from ch/*.png with *_talk variants for talking). T[] = scene start times = VO line starts (vo.json).
+    REAL ANIMATION is required (never a slideshow): moving camera every scene, moving objects, talking/bobbing characters, light changes.
+    Make new character PNGs by extending chars2.py. Keep characters inside the camera frame (vertical 9:16, hFOV ~42deg at 26mm).
+    First render a preview with STEP=50 (12fps frames) and look at a contact sheet; fix framing (trees/poles blocking camera, characters off-frame) before the full render.
+ 5. Full render: 540x960, 8 spp, 12 fps (~9-13 s/frame, ~2 h for 50 s). Run with nohup and poll; keep the turn alive until it finishes.
+ 6. ffmpeg -framerate 12 -i anim_x/f%04d.png -vf "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1" low24.mp4
+    python3 comp_anim.py <name> low24.mp4   (upscale, colour grade, one-word stroked captions, SUBSCRIBE button)
+    speed up 1.25x: setpts=PTS/1.25, atempo=1.25, -r 30  -> final ~40 s
+ 7. Check 10 sampled frames, then push (pipeline/push.sh <name>) and post via Zapier YouTube upload_video (public, made_for_kids "false",
+    notify_subscribers "true", default_language "en", title + question in description + #shorts). Append to posted.json.
