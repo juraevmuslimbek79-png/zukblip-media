@@ -9,7 +9,7 @@ def cap(txt):
     return cache[txt]
 def over(fr,rgba,x,y):
     h,w=rgba.shape[:2]; a=rgba[...,3:4]/255.0; roi=fr[y:y+h,x:x+w]; roi[:]=(roi*(1-a)+rgba[...,[2,1,0]]*a).astype(np.uint8)
-subT=lines[-1]['words'][-3]['t']
+subT=next((w['t'] for w in lines[-1]['words'] if w['w'].lower().startswith('subscribe')),lines[-1]['words'][-3]['t'])
 def sub_btn(s):
     im=Image.new('RGBA',(W,300),(0,0,0,0)); d=ImageDraw.Draw(im); w2=int(250*s); h2=int(70*s)
     d.rounded_rectangle((W//2-w2,150-h2,W//2+w2,150+h2),h2,fill=(230,30,30,255),outline='white',width=6); d.text((W//2,150),'SUBSCRIBE',font=FS,fill='white',anchor='mm'); return np.array(im)

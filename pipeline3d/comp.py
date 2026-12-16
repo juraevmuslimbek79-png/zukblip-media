@@ -7,7 +7,7 @@ vo=json.load(open(f'{P}v/{V}/vo.json')); lines=vo['lines']; END=vo['duration']+0
 F=ImageFont.truetype(P+'Poppins-Bold.ttf',84); FS=ImageFont.truetype(P+'Poppins-Bold.ttf',58)
 def grade(im):
     hsv=cv2.cvtColor(im,cv2.COLOR_BGR2HSV).astype(np.float32); h,s,v=hsv[...,0],hsv[...,1],hsv[...,2]
-    blue=((h>90)&(h<130)).astype(np.float32); hsv[...,1]=np.clip(s*(1.75+0.45*blue),0,255); hsv[...,2]=np.clip(v*(1.0-0.10*blue),0,255)
+    k=np.clip((s-12)/45,0,1); blue=((h>90)&(h<130)).astype(np.float32)*k; hsv[...,1]=np.clip(s*(1.1+0.65*k+0.45*blue),0,255); hsv[...,2]=np.clip(v*(1.0-0.10*blue),0,255)
     f=cv2.cvtColor(hsv.astype(np.uint8),cv2.COLOR_HSV2BGR).astype(np.float32)/255; L=f.mean(axis=2,keepdims=True)
     f=f+(L>0.55)*np.array([-0.03,0.0,0.05])+(L<0.35)*np.array([0.05,0.01,-0.03]); f=np.clip((f-0.5)*1.12+0.52,0,1)
     return (f*255).astype(np.uint8)

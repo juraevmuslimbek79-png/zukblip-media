@@ -31,3 +31,9 @@ Per video (one per day):
     speed up 1.25x: setpts=PTS/1.25, atempo=1.25, -r 30  -> final ~40 s
  7. Check 10 sampled frames, then push (pipeline/push.sh <name>) and post via Zapier YouTube upload_video (public, made_for_kids "false",
     notify_subscribers "true", default_language "en", title + question in description + #shorts). Append to posted.json.
+
+BEST TEMPLATE (since 2026-12-17): anim_faketown.py — object-space textures (tex()), instanced houses/trees/cars/planes, per-scene sets via use(), hood() suburbs.
+  Word timing: pip install faster-whisper; python3 /home/claude/bl/retime.py <name> (from pipeline/) after vo_build2.py, before aud_simple.py.
+  Speko wavs land in the session tool-results dir as mcp-Speko-blob-*.wav (in call order). Characters: chars4.py.
+  Preview chosen frames: OUT=/home/claude/bl/pv PREV=1 FR=10,60,110 python3 anim_<name>.py  (~2 min). Full render: nohup python3 anim_<name>.py (~10 s/frame).
+  Finish (interpolate + composite + 1.25x): bash finish.sh <name> <framesdir>; delete low24.mp4 first if frames changed.
