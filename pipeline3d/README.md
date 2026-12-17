@@ -40,3 +40,6 @@ BEST TEMPLATE (since 2026-12-17): anim_faketown.py — object-space textures (te
 
 CITY TEMPLATE: anim_spin.py — downtown city, 8-storey building + cutaway, office interior, switchboard, crane; people auto-face the camera (P()). Characters: chars5.py. Audio with per-scene SFX: aud_spin.py (run from pipeline/; mkdir -p v/<name>/out first).
   5 samples / 2 bounces look fine (~13 s/frame, 640 frames = ~2.3 h). Two parallel renders give no speed-up on 2 cores.
+
+SKYSCRAPER TEMPLATE: anim_stilts.py — reuses anim_spin.py city via sec(); tall tower on stilts, storm (rain/bolt/clouds), welding close-up with sparks, hurricane map, red ring, calendar/newspaper. Characters: chars6.py (welder). Audio: aud_stilts.py. ~7 s/frame, 711 frames = 80 min. sheet.py <dir> makes contact sheets.
+  Speko wavs: the mcp-Speko-blob-*.wav files in tool-results sort in call order.
