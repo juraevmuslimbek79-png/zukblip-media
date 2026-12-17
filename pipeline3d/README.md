@@ -37,3 +37,6 @@ BEST TEMPLATE (since 2026-12-17): anim_faketown.py — object-space textures (te
   Speko wavs land in the session tool-results dir as mcp-Speko-blob-*.wav (in call order). Characters: chars4.py.
   Preview chosen frames: OUT=/home/claude/bl/pv PREV=1 FR=10,60,110 python3 anim_<name>.py  (~2 min). Full render: nohup python3 anim_<name>.py (~10 s/frame).
   Finish (interpolate + composite + 1.25x): bash finish.sh <name> <framesdir>; delete low24.mp4 first if frames changed.
+
+CITY TEMPLATE: anim_spin.py — downtown city, 8-storey building + cutaway, office interior, switchboard, crane; people auto-face the camera (P()). Characters: chars5.py. Audio with per-scene SFX: aud_spin.py (run from pipeline/; mkdir -p v/<name>/out first).
+  5 samples / 2 bounces look fine (~13 s/frame, 640 frames = ~2.3 h). Two parallel renders give no speed-up on 2 cores.
