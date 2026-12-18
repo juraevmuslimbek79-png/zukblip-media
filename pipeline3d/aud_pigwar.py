@@ -1,0 +1,18 @@
+import json; from sfxlib import *
+n='pigwar'; d=json.load(open(f'v/{n}/vo.json')); M=Mix(d['duration']+0.6)
+M.bed(220,2200,0.05)
+def oink():
+    k=int(0.16*SR); tt=np.arange(k)/SR; return bp((np.sign(np.sin(2*np.pi*(150+60*np.sin(tt*30))*tt))+0.5*rng.uniform(-1,1,k)),250,1500)*np.sin(np.linspace(0,np.pi,k))
+waves=lambda s:bp(nz(s),250,1400)*(0.5+0.5*np.sin(np.linspace(0,s*1.6,int(s*SR))))*np.sin(np.linspace(0,np.pi,int(s*SR)))
+for t in (4.05,7.85,10.5,13.45,15.55,18.05,20.05,22.25,26.85,31.55,33.1,35.8,40.45,42.4,45.5,49.15,52.45,54.0,56.6): M.add(t-0.1,whoosh(),0.12)
+for t in (0.1,0.32,8.0,8.5,9.2,9.9,13.6,39.0,54.3,58.4,58.7): M.add(t,oink(),0.22)
+M.add(11.68,crack(),0.5); M.add(11.68,thud(),0.6); M.add(12.3,sparkle(),0.15); M.add(55.6,sparkle(),0.12)
+for t in (16.05,16.5,52.9): M.add(t,thud(),0.45)
+for k in range(7): M.add(20.1+k*0.3125,thud(),0.16)
+for t,s in ((22.2,4.6),(26.9,4.6),(40.4,2.0)): M.add(t,waves(s),0.16)
+M.add(22.4,thud(),0.4)
+for k in range(5): M.add(27.2+k*0.8,clang(),0.05)
+for t in (43.1,44.35): M.add(t,ding(1760),0.12)
+for k in range(12): M.add(45.75+k*0.225,pop(),0.11)
+M.add(50.3,ding(880),0.14); M.add(56.8,pop(),0.3)
+M.finish(n)
