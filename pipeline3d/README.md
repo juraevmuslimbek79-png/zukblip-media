@@ -43,3 +43,7 @@ CITY TEMPLATE: anim_spin.py — downtown city, 8-storey building + cutaway, offi
 
 SKYSCRAPER TEMPLATE: anim_stilts.py — reuses anim_spin.py city via sec(); tall tower on stilts, storm (rain/bolt/clouds), welding close-up with sparks, hurricane map, red ring, calendar/newspaper. Characters: chars6.py (welder). Audio: aud_stilts.py. ~7 s/frame, 711 frames = 80 min. sheet.py <dir> makes contact sheets.
   Speko wavs: the mcp-Speko-blob-*.wav files in tool-results sort in call order.
+
+COAST TEMPLATE: anim_pigwar.py — island farm + garden + cabin, animated pig (angel wings), 5 sailing warships (fleet()), cannons, tents, waving US/UK flags, soldier crowds (crowd()), sea, map island. Characters: chars7.py (farmer, yank, redcoat, admiral, gov, kaiser). Audio: aud_pigwar.py (run with PYTHONPATH=. from pipeline/).
+  ~4.6 s/frame, 731 frames = 60 min. finish.sh now runs decut.py, which removes blended ghost frames at scene cuts (T list must be one line "T=[...]"; EXTRA=<sec> for flashes; NODECUT=1 on a re-run).
+  Use `git checkout -B main origin/main` first if the clone is on a detached HEAD.
