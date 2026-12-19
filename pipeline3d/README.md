@@ -53,3 +53,6 @@ TROPICAL SEA TEMPLATE: anim_island.py — grey warship (GS proto, SHIP empty, sh
 
 MOUNTAIN VALLEY TEMPLATE: anim_beaver.py — snowy mountains + fir forest + stream ('mtn'), lake house + ditch ('lake'), posable beavers beav(), parachute boxes rig()/land()/swarm(), twin-tail plane fly(), horse(), stick dam()/lodge, hearts, name plate, big 3D text. Characters: chars9.py (warden, pilot). Audio: aud_beaver.py.
   ~5.5 s/frame, 768 frames = 70 min.
+
+SOLDIER BEAR TEMPLATE: anim_wojtek.py — desert tent camp ('camp'), troop ship dock ('dock'), Italian battle mountain + abbey ('italy', war() bursts), zoo ('zoo','fence'); posable bear bear() (salute/carry/wave/hug/walk, talking jaw, beret), truck(s) TR, crates CR, shells SHL, paybook, badge, speech bubble. Characters: chars10.py (pol, pol2, off, old1, old2). Audio: aud_wojtek.py (PYTHONPATH=. from pipeline/).
+  ~4.5 s/frame, 687 frames = 55 min. Quick preview: bash pv.sh 10,60,110 (edit the script name inside). Keep 3D signs above the subject: captions cover the area just below mid-frame.
