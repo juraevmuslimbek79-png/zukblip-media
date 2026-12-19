@@ -50,3 +50,6 @@ COAST TEMPLATE: anim_pigwar.py — island farm + garden + cabin, animated pig (a
 
 TROPICAL SEA TEMPLATE: anim_island.py — grey warship (GS proto, SHIP empty, ship()), jungle camo pop-in camo(g), wither(w), rock hull rock(x), palms, islands, single-engine planes fly(), rowboat, map with route, museum dock. Characters: chars8.py (sailor, navy, cap). Audio: aud_island.py.
   ~5 s/frame, 652 frames = 50 min. Speko results may arrive as oversized .txt files: take the audio from the mcp-Speko-blob-*.wav files (or base64 in the .txt). Moon/night-only objects need their own endset() set.
+
+MOUNTAIN VALLEY TEMPLATE: anim_beaver.py — snowy mountains + fir forest + stream ('mtn'), lake house + ditch ('lake'), posable beavers beav(), parachute boxes rig()/land()/swarm(), twin-tail plane fly(), horse(), stick dam()/lodge, hearts, name plate, big 3D text. Characters: chars9.py (warden, pilot). Audio: aud_beaver.py.
+  ~5.5 s/frame, 768 frames = 70 min.
