@@ -56,3 +56,7 @@ MOUNTAIN VALLEY TEMPLATE: anim_beaver.py — snowy mountains + fir forest + stre
 
 SOLDIER BEAR TEMPLATE: anim_wojtek.py — desert tent camp ('camp'), troop ship dock ('dock'), Italian battle mountain + abbey ('italy', war() bursts), zoo ('zoo','fence'); posable bear bear() (salute/carry/wave/hug/walk, talking jaw, beret), truck(s) TR, crates CR, shells SHL, paybook, badge, speech bubble. Characters: chars10.py (pol, pol2, off, old1, old2). Audio: aud_wojtek.py (PYTHONPATH=. from pipeline/).
   ~4.5 s/frame, 687 frames = 55 min. Quick preview: bash pv.sh 10,60,110 (edit the script name inside). Keep 3D signs above the subject: captions cover the area just below mid-frame.
+
+RAILWAY / SAVANNA TEMPLATE: anim_baboon.py — steam train(x,t,v,puff,whistle), track + station, lever frame lever()/pull()/reach(), semaphore ARM, market + ox cart, cottage 'room', coach window 'win', posable baboon (same bear() API), sign helper big(text,size,mat,width). Characters: chars11.py (james). Audio: aud_baboon.py (PYTHONPATH=. from pipeline/).
+  +x is screen-LEFT (camera looks from +y), so order numbers/signs from +x to -x. ~4.6 s/frame, 802 frames = 62 min. Run finish.sh detached (setsid nohup), it takes ~8 min.
+  Topic check: also look at the file names in videos/ (older posted topics such as emu_war, alcatraz, mike, pigeon are missing from posted.json).
