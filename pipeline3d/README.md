@@ -60,3 +60,6 @@ SOLDIER BEAR TEMPLATE: anim_wojtek.py — desert tent camp ('camp'), troop ship 
 RAILWAY / SAVANNA TEMPLATE: anim_baboon.py — steam train(x,t,v,puff,whistle), track + station, lever frame lever()/pull()/reach(), semaphore ARM, market + ox cart, cottage 'room', coach window 'win', posable baboon (same bear() API), sign helper big(text,size,mat,width). Characters: chars11.py (james). Audio: aud_baboon.py (PYTHONPATH=. from pipeline/).
   +x is screen-LEFT (camera looks from +y), so order numbers/signs from +x to -x. ~4.6 s/frame, 802 frames = 62 min. Run finish.sh detached (setsid nohup), it takes ~8 min.
   Topic check: also look at the file names in videos/ (older posted topics such as emu_war, alcatraz, mike, pigeon are missing from posted.json).
+
+WESTERN TOWN TEMPLATE: anim_bricks.py — reuses anim_baboon.py (train/station/ox cart) + false-front main street shop(), post office outside ('po') and inside ('pin','ctr'), self-building brick bank bank(x,y,q), 1916 mail truck truck() + hill road ('hill', flips), Washington columns ('wash'), mail crates pile(), coins(), scale, stamp. Characters: chars12.py (postman, driver). Audio: aud_bricks.py.
+  ~8.5 s/frame, 802 frames = 115 min. finish.sh takes >10 min: run it detached (setsid nohup) and poll.
