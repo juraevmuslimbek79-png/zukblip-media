@@ -8,7 +8,7 @@ git add videos/$1.mp4
 git commit -qm "Add $1 cinematic short
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01CCKFhtQVa171XCbeP9owb3"
+Claude-Session: https://claude.ai/code/session_01CCKFhqZGaTfY1a5kSt1ufk"
 git push -q 2>&1 | tail -1
 SHA=$(git rev-parse HEAD); URL="https://raw.githubusercontent.com/juraevmuslimbek79-png/zukblip-media/$SHA/videos/$1.mp4"
 for i in $(seq 1 30); do c=$(curl -sI -o /dev/null -w '%{http_code}' $URL); [ "$c" = 200 ] && break; sleep 3; done

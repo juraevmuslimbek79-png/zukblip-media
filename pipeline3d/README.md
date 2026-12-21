@@ -63,3 +63,5 @@ RAILWAY / SAVANNA TEMPLATE: anim_baboon.py — steam train(x,t,v,puff,whistle), 
 
 WESTERN TOWN TEMPLATE: anim_bricks.py — reuses anim_baboon.py (train/station/ox cart) + false-front main street shop(), post office outside ('po') and inside ('pin','ctr'), self-building brick bank bank(x,y,q), 1916 mail truck truck() + hill road ('hill', flips), Washington columns ('wash'), mail crates pile(), coins(), scale, stamp. Characters: chars12.py (postman, driver). Audio: aud_bricks.py.
   ~8.5 s/frame, 802 frames = 115 min. finish.sh takes >10 min: run it detached (setsid nohup) and poll.
+
+MOVING TOWN TEMPLATE: anim_hibbing.py — reuses anim_bricks.py town (HEAD/MID split); movable houses on rolling logs house(k,x,y,roll=True), hotel() that tips and bursts into planks PLK, steam crawler crawler()+smoke(), tractor(), steel cable(k,a,b), terraced iron-ore pit ('pit'), dinner cutaway dinner(), fire FIR, 1914 bus(). TW must include 'sav' (terrain) or the ground shows a blue void. Audio: aud_hibbing.py. ~12 s/frame, 658 frames = 2.2 h.
