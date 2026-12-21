@@ -65,3 +65,5 @@ WESTERN TOWN TEMPLATE: anim_bricks.py — reuses anim_baboon.py (train/station/o
   ~8.5 s/frame, 802 frames = 115 min. finish.sh takes >10 min: run it detached (setsid nohup) and poll.
 
 MOVING TOWN TEMPLATE: anim_hibbing.py — reuses anim_bricks.py town (HEAD/MID split); movable houses on rolling logs house(k,x,y,roll=True), hotel() that tips and bursts into planks PLK, steam crawler crawler()+smoke(), tractor(), steel cable(k,a,b), terraced iron-ore pit ('pit'), dinner cutaway dinner(), fire FIR, 1914 bus(). TW must include 'sav' (terrain) or the ground shows a blue void. Audio: aud_hibbing.py. ~12 s/frame, 658 frames = 2.2 h.
+
+JACK-LIFT TEMPLATE: anim_raise.py — reuses anim_hibbing.py props; mud street MUD, lake WAT + swamp ISL + reeds(), brick 3-shop block BLKE raised on 38 jackscrews block(x,y,L,turn,glow), jpop() pop-in, stairs(), day/sunset/night cycle. Ox cart needs use(...,'cart'). Audio: aud_raise.py. ~10 s/frame, 617 frames = 100 min.
