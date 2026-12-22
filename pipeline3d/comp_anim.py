@@ -1,6 +1,10 @@
-import sys, json, subprocess, cv2, numpy as np
+import os, sys, json, subprocess, cv2, numpy as np
 exec(open('/home/claude/bl/comp.py').read().split("plates=[")[0].replace("V,PDIR,PFX=sys.argv[1],sys.argv[2],sys.argv[3]","V,SRC=sys.argv[1],sys.argv[2]; PFX=''"))
 FPS=24
+_af=f'/home/claude/bl/anim_{V}.py'; LOOK56=os.path.exists(_af) and 'look56.py' in open(_af).read()
+if LOOK56: # new look is already lit and coloured: only a light touch, the old grade turns it orange
+    def grade(fr):
+        f=fr.astype(np.float32)/255; g=f.mean(2,keepdims=True); f=g+(f-g)*1.12; f=f+0.10*(f-0.5)*(1-np.abs(2*f-1)); return (np.clip(f*1.04,0,1)*255).astype(np.uint8)
 words=[(w['w'].strip('.,!?…"').strip(),w['t'],w['end']) for l in lines for w in l['words']]
 cache={}
 def cap(txt):

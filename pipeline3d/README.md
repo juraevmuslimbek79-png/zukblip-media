@@ -1,3 +1,20 @@
+# REQUIRED LOOK (owner's decision, 2026-12-22): every new video uses "LOOK 5.6"
+The owner compared the old flat look with LOOK 5.6 and asked for all new videos in the new one. It overrides older render/look notes below.
+- Working example: example_look56.py (2 s moving scene). Library: look56.py. In anim_<name>.py, after props and people exist:
+  exec(open('/home/claude/bl/look56.py').read())   -> building()/shops(), JP5 jackscrew, mudstreet(), light(), quality(), runloop()
+- End the script with runloop() INSTEAD of exec(SP[SP.index('S.cycles.samples=5;'):]). Same OUT/PREV/FR/START/STEP switches.
+- In state(): call light('gold') after clr() instead of mode('day'); light('sunset'|'night') also work.
+- The brick shops are only for town stories. For any other setting build it to the same standard:
+  * PBR textures (tex()/pbr) on every large surface: walls, ground, roofs. flat() only for small parts and painted trim. Add CC0 Poly Haven textures when needed.
+  * Real depth: recessed windows and doors, sills, cornices, beams, mechanical detail on the hero object. No plain boxes, no blue rectangles as windows.
+  * Ground is a displaced grid() with ruts, puddles, grass or snow as the place needs. Never a flat slab with a visible edge, never empty foreground.
+  * Setting must match the real place and era: do NOT use the orange 'sav' savanna terrain outside dry places. Fill the background with neighbours, trees or hills.
+  * Subject and characters large in frame, no character hiding the action or cut by the frame edge, signs readable and not overlapping each other.
+  * Avoid coplanar overlapping boxes: they render as black specks.
+- Characters keep the channel's stick-figure style.
+- Speed: 540x960, 8 spp, 3 bounces = ~13-16 s/frame, 620 frames = ~2.5 h (RX=720 is sharper but ~4.2 h, too slow for the twice-daily schedule). Start the full render as early as possible.
+- comp_anim.py switches to a light colour grade by itself when anim_<name>.py mentions look56.py.
+
 # ZukBlip 3D animated Shorts (Blender, CPU) — daily workflow
 
 Setup (fresh session):
