@@ -1,10 +1,17 @@
 [
  {
   "date": "2026-12-23",
+  "title": "Why They Rolled A 4,830-Ton Lighthouse 2,900 Feet",
+  "topic": "Cape Hatteras Lighthouse move, North Carolina 1999 (animated)",
+  "status": "scheduled",
+  "note": "videos/lighthouse.mp4; Zapier throttled, scheduled via Metricool for 2026-12-23 15:30 Tashkent, post id 481955580. Set id once live."
+ },
+ {
+  "date": "2026-12-23",
   "title": "Why They Pulled A 174-Room Hotel With 6 Trains",
   "topic": "Brighton Beach Hotel moved by train, Brooklyn 1888 (animated)",
-  "status": "pending",
-  "note": "Rendered and pushed as videos/hotel.mp4 (raw URL .../8860a7614a48b367f64062946fc57df4e67c1e16/videos/hotel.mp4) but YouTube upload via Zapier failed (429/throttled). Upload this first, then set id."
+  "status": "scheduled",
+  "note": "Zapier upload throttled again 2026-12-23; scheduled via Metricool (blogId 7681146) for 2026-12-23 13:45 Tashkent, post id 481955528."
  },
  {
   "date": "2026-12-22",
