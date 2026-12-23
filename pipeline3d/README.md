@@ -68,6 +68,8 @@ COAST TEMPLATE: anim_pigwar.py — island farm + garden + cabin, animated pig (a
   ~4.6 s/frame, 731 frames = 60 min. finish.sh now runs decut.py, which removes blended ghost frames at scene cuts (T list must be one line "T=[...]"; EXTRA=<sec> for flashes; NODECUT=1 on a re-run).
   Use `git checkout -B main origin/main` first if the clone is on a detached HEAD.
 
+TANK FIELD TEMPLATE: anim_tsar.py — reuses anim_hotel.py prefix; giant spoked-wheel tank tank(M,DK) (solid ring() rims, rust Mix shader rust(f)), muddy field + fir forest fz()/grid ('fld','tank'), Moscow shop street + blueprint board ('str'), palace room with carpet/books/chandelier + wooden toy model ('pal','toy'). Signs cast no shadows. Characters: chars13.py (tsar, inv, rsol). Audio: aud_tsar.py. ~6.5 s/frame, 578 frames = 65 min.
+
 TROPICAL SEA TEMPLATE: anim_island.py — grey warship (GS proto, SHIP empty, ship()), jungle camo pop-in camo(g), wither(w), rock hull rock(x), palms, islands, single-engine planes fly(), rowboat, map with route, museum dock. Characters: chars8.py (sailor, navy, cap). Audio: aud_island.py.
   ~5 s/frame, 652 frames = 50 min. Speko results may arrive as oversized .txt files: take the audio from the mcp-Speko-blob-*.wav files (or base64 in the .txt). Moon/night-only objects need their own endset() set.
 
