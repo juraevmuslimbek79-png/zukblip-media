@@ -3,7 +3,15 @@ Data (vidIQ, Nov-Dec 2026): 36 of the last 40 Shorts stopped at 900-1,900 views 
 (engaged views ~55-65% of views), while the viewers who stay watch 60-100%. Sports/everyday topics beat engineering/military topics.
 - Topic: broad US appeal (sports, food, everyday objects, animals, odd habits of famous people, inventions, bizarre-but-true history) with ONE absurd, easy-to-draw money shot.
 - Frame 0 = the money shot already in motion, subject large in frame + a 2-4 word question sign (e.g. "NO HANDS?!"). Never open on a landscape or establishing shot.
-- VO: 6-7 lines, line 1 <= 2 s, a shock or question. NO "Subscribe..." line (comp_anim.py shows the SUBSCRIBE button). The last line leads back into line 1 (loop). Final 25-32 s after 1.25x.
+- VO: 6-8 lines, line 1 <= 2 s, a shock or question. NO "Subscribe..." line (comp_anim.py shows the SUBSCRIBE button). The last line leads back into line 1 (loop).
+- Length: as short as the story allows, usually 25-45 s after 1.25x (the 14.5k hit was 48 s with 94% average viewed). Never pad; no pauses between lines (gap <= 0.25 s).
+- Learned from Shorts-growth channels (Jenny Hoyos / YouTube blog, vidIQ algorithm guide, dmscales, Kallaway hooks), Dec 2026:
+  * "You have one second": the hook must work ON MUTE. The picture + sign alone must say what is weird. Shock -> intrigue -> satisfy.
+  * Chain the story with BUT / SO turns (every 1-2 lines a new twist). Pacing: fast hook, medium middle, fast peak, then a short punchy ending (peak-end rule).
+  * The key metric is "viewed vs swiped away" (Studio > Analytics > Content > Shorts). Under ~60% rarely spreads; strong Shorts reach 70-90%. ZukBlip is ~55-65%, so fixing the first second matters most.
+  * Retention beats everything: keep the retention graph flat, with no dead air, no slow reveals and no long establishing shots.
+  * Broad-appeal ideas (anyone enjoys them, no niche interest needed) are what break out on small channels. Keep one repeatable series format ("Why They..." bucket) so YouTube learns the audience.
+  * Post every day without gaps. No spammy "like and subscribe" CTAs (YouTube can lose trust in the channel).
 - One Short per day (the scheduled task runs at 12:07 Tashkent). After posting, add a fun either/or question comment if a YouTube API tool is available.
 - Start each run with vidiq_daily_credits_claim + vidiq_channel_videos(@ZukBlip, short) and copy what the best performers do.
 
