@@ -32,6 +32,8 @@ The owner compared the old flat look with LOOK 5.6 and asked for all new videos 
 - Speed: 540x960, 8 spp, 3 bounces = ~13-16 s/frame, 620 frames = ~2.5 h (RX=720 is sharper but ~4.2 h, too slow for the twice-daily schedule). Start the full render as early as possible.
 - comp_anim.py switches to a light colour grade by itself when anim_<name>.py mentions look56.py.
 
+HOCKEY ARENA TEMPLATE: anim_octopus.py — reuses anim_hotel.py prefix; indoor rink (lines, faceoff rings, rounded boards, goals), 12-row stands with ~3,000 instanced crowd figures on bobbing row empties, roof + area lights (SUN off indoors), Eastern Market shop row + fish stall at x=300, posable NURBS-arm octopus mkocto()/pose()/put(), Stanley Cup, idea bulb, numbered arm signs facecam(). Characters: chars14.py (hock, hockw, pete, jerry, crew). Audio: aud_octopus.py. SPP=4 ~7.5 s/frame, 401 frames = 50 min (+3.5 min scene build).
+
 LIGHTHOUSE TEMPLATE: anim_lighthouse.py — reuses anim_hotel.py beach; spiral-striped lighthouse (spiral() object-space material), steel frame, roller dollies, push jacks pushj(), keepers' house, night beam. sgn(o,lt,s) puts a sign in the camera's upper third facing it (no edge-on/off-frame signs). ~6-9 s/frame, 518 frames = 60 min. Audio: aud_lighthouse.py.
 UPLOAD FALLBACK: if Zapier upload_video says 'throttled', schedule through Metricool createScheduledPost (blogId 7681146, network youtube, youtubeData type 'short', madeForKids false, timezone Asia/Tashkent).
 

@@ -1,6 +1,13 @@
 [
  {
   "date": "2026-12-24",
+  "title": "Why Fans Throw Octopuses On The Ice",
+  "id": "7EHZktG8obg",
+  "url": "https://www.youtube.com/watch?v=7EHZktG8obg",
+  "file": "videos/octopus.mp4"
+ },
+ {
+  "date": "2026-12-24",
   "title": "Why They Built A Tank With 30-Foot Wheels",
   "topic": "Tsar Tank (Lebedenko tank), Russia 1915 (animated)",
   "status": "live",
@@ -13,7 +20,8 @@
   "title": "Why They Rolled A 4,830-Ton Lighthouse 2,900 Feet",
   "topic": "Cape Hatteras Lighthouse move, North Carolina 1999 (animated)",
   "status": "scheduled",
-  "note": "videos/lighthouse.mp4; Zapier throttled, scheduled via Metricool for 2026-12-23 15:30 Tashkent, post id 481955580. Set id once live. Next run: check Metricool getScheduledPosts (2026-12-23 15:00-16:00) for the YouTube id."
+  "note": "videos/lighthouse.mp4; Zapier throttled, scheduled via Metricool for 2026-12-23 15:30 Tashkent, post id 481955580. Set id once live. Next run: check Metricool getScheduledPosts (2026-12-23 15:00-16:00) for the YouTube id.",
+  "id": "bSb_ywDo4EA"
  },
  {
   "date": "2026-12-23",
