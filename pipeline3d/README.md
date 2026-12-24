@@ -1,3 +1,12 @@
+# VIEWS RULES (owner's decision, 2026-12-24): break the 1k-views wall
+Data (vidIQ, Nov-Dec 2026): 36 of the last 40 Shorts stopped at 900-1,900 views (4 more stayed below 700); only "The Best Hitter Never Watched the Ball" broke out (14.5k). ~40% of viewers swipe away in the FIRST SECOND
+(engaged views ~55-65% of views), while the viewers who stay watch 60-100%. Sports/everyday topics beat engineering/military topics.
+- Topic: broad US appeal (sports, food, everyday objects, animals, odd habits of famous people, inventions, bizarre-but-true history) with ONE absurd, easy-to-draw money shot.
+- Frame 0 = the money shot already in motion, subject large in frame + a 2-4 word question sign (e.g. "NO HANDS?!"). Never open on a landscape or establishing shot.
+- VO: 6-7 lines, line 1 <= 2 s, a shock or question. NO "Subscribe..." line (comp_anim.py shows the SUBSCRIBE button). The last line leads back into line 1 (loop). Final 25-32 s after 1.25x.
+- One Short per day (the scheduled task runs at 12:07 Tashkent). After posting, add a fun either/or question comment if a YouTube API tool is available.
+- Start each run with vidiq_daily_credits_claim + vidiq_channel_videos(@ZukBlip, short) and copy what the best performers do.
+
 # REQUIRED LOOK (owner's decision, 2026-12-22): every new video uses "LOOK 5.6"
 The owner compared the old flat look with LOOK 5.6 and asked for all new videos in the new one. It overrides older render/look notes below.
 - Working example: example_look56.py (2 s moving scene). Library: look56.py. In anim_<name>.py, after props and people exist:
