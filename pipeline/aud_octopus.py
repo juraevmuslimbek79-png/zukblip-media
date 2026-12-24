@@ -1,0 +1,22 @@
+import json; from sfxlib import *
+n='octopus'; d=json.load(open(f'v/{n}/vo.json')); M=Mix(d['duration']+0.3)
+M.bed(220,2200,0.04)
+T=[3.0,8.65,13.0,16.85,17.6,21.7,28.2]
+for t in T: M.add(t-0.1,whoosh(),0.12)
+def crowd(a,b,v=0.06):
+    dd=b-a; x=bp(nz(dd),300,2500); m=0.6+0.4*np.sin(np.linspace(0,dd*9,len(x)))*np.sin(np.linspace(0,dd*2.3,len(x))); w=np.minimum(1,np.minimum(np.linspace(0,dd/0.4,len(x)),np.linspace(dd/0.4,0,len(x))))
+    M.add(a,x*m*w,v)
+splat=lambda t,v=0.2: (M.add(t,thud(),v),M.add(t+0.02,splash(),v*0.6))
+crowd(0,3.0,0.07); M.add(0.05,swish(),0.1); M.add(0.6,boing(),0.1); M.add(1.3,pop(),0.25)
+crowd(3.0,8.6,0.05); M.add(5.0,ding(1320),0.14); M.add(6.4,sparkle(),0.15)
+for k in range(8): M.add(6.4+0.18*k,pop(),0.18)
+M.add(11.4,ding(1568),0.18); M.add(11.45,sparkle(),0.16)
+for k in range(8): M.add(13.9+0.27*k,pop(),0.25)
+M.add(13.1,boing(),0.1); M.add(16.85,whoosh(0.6),0.2); crowd(16.85,21.6,0.09); splat(17.6,0.25)
+M.add(18.0,ding(1320),0.15); M.add(20.0,ding(880),0.12); M.add(19.0,sparkle(),0.15)
+crowd(21.7,28.2,0.1)
+for k in range(10): splat(22.5+0.16*k,0.08)
+splat(24.1,0.4); M.add(24.15,boing(),0.12)
+for k in range(10): M.add(25.3+0.66*k,swish(),0.09)
+crowd(28.2,33.4,0.07); M.add(28.4,whoosh(0.9),0.18); splat(31.2,0.2); M.add(33.0,pop(),0.2)
+M.finish(n)
