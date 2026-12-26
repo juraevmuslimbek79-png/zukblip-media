@@ -1,0 +1,26 @@
+import json; from sfxlib import *
+n='pickles'; d=json.load(open(f'v/{n}/vo.json')); M=Mix(d['duration']+0.3)
+M.bed(220,2200,0.035)
+T=[2.517,8.204,12.265,15.625,19.31,24.088,28.266]
+for t in T: M.add(t-0.1,whoosh(),0.12)
+sniff=lambda t,v=0.12: M.add(t,bp(nz(0.09),1800,6000)*env(0.09,6),v)
+def bark(t,v=0.2):
+    x=sweep(620,330,0.16,5)*0.7+bp(nz(0.16),400,1800)*env(0.16,9)*0.8; M.add(t,x,v); M.add(t+0.22,x*0.8,v*0.8)
+def crowd(a,b,v=0.06):
+    dd=b-a; x=bp(nz(dd),300,2500); m=0.6+0.4*np.sin(np.linspace(0,dd*9,len(x)))*np.sin(np.linspace(0,dd*2.3,len(x))); w=np.minimum(1,np.minimum(np.linspace(0,dd/0.4,len(x)),np.linspace(dd/0.4,0,len(x))))
+    M.add(a,x*m*w,v)
+for t in (0.15,0.38,0.6,1.3,1.52,1.74): sniff(t)
+M.add(0.3,sparkle(),0.1); M.add(2.6,ding(1320),0.12)
+M.add(4.8,pop(),0.25); M.add(4.85,whoosh(0.5),0.12); M.add(5.2,thud(),0.2); M.add(5.3,riser(0.6),0.04)
+M.add(8.4,swish(),0.15); M.add(8.9,ding(880),0.12); M.add(10.6,thud(),0.15)
+for k in range(8): M.add(12.4+0.42*k,thud(),0.06)
+bark(13.4,0.16)
+for t in (16.6,16.8,17.0,17.25,17.45): sniff(t,0.14)
+M.add(17.95,pop(),0.2); M.add(18.0,swish(),0.12); bark(18.5,0.18)
+M.add(19.6,bp(nz(0.4),1000,6000)*env(0.4,4),0.18); M.add(19.9,riser(0.7),0.05); M.add(20.2,sparkle(),0.18); M.add(20.4,ding(1568),0.14); M.add(21.2,sparkle(),0.12)
+crowd(24.1,28.2,0.09)
+for t in (24.3,24.9,25.6,26.4): M.add(t,pop(),0.15)
+bark(25.4,0.16); M.add(24.2,ding(1320),0.12)
+for t in (29.6,29.85,30.1,31.2,31.45,31.7,32.6,32.85): sniff(t)
+M.add(32.9,sparkle(),0.1)
+M.finish(n)
