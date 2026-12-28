@@ -1,4 +1,8 @@
-# PAUSED (2026-12-28): the owner rejected this simple 2D Zuk. Until puppet/zuk2d/ exists (picture-quality 2D pose sheet), make 2D days with puppet/README.md (3D Zuk) instead and save style "3d". When puppet/zuk2d/ exists, use its poses with puppet.js on 2D days.
+# 2D DAYS (updated 2026-12-28): use the Zuk poses in puppet/zuk2d/ with puppet/puppet.js, same recipe as puppet/README.md. Working example: puppet/demo_trial_2d.html
+- Backgrounds: build and render stills like on 3D days, then puppet/toonbg.py <in> <out> turns them into painted-cartoon backgrounds with ink lines. Props and other characters: render, then puppet/toon.py style, or draw them on the canvas with thick dark outlines and flat colours in the same look.
+- The owner rejected the simple code-drawn Zuk of toon2d.js: do NOT use toon() for characters. sign(), cam(), shape(), talk() and render2d.js are still fine.
+- No paid AI image/video credits.
+Everything below is older; the rules above win.
 
 # ZukBlip 2D days (owner's decision, 2026-12-28: one day 2D, next day 3D)
 Which day is it? Look at "style" of the last entry in pipeline3d/posted.json: last was "3d" -> make 2D today, last was "2d" -> make 3D (pipeline3d/README.md). Always save "style" with the new entry.

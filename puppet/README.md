@@ -8,3 +8,5 @@ Daily video recipe:
 1. Backgrounds must match this quality, without credits: build each set in Blender with pipeline3d (PBR textures, real depth, warm film lighting, 5+ sets per video) and render ONE clean still per shot at 1080x1920+ (extra margin for camera moves) with 64+ samples and denoising. Moving things (balls, animals, vehicles, props) = Blender renders with transparent background, as short sequences or separate stills animated on the canvas. bg/office_night.jpg may be reused.
 2. Zuk is the storyteller and acts inside the story: change pose or shot every 1-2.5 s, large in frame, lit with tint. Other characters need the same 3D quality (Blender models), not stick figures.
 3. Hook, script, facts and length rules: VIEWS RULES in pipeline3d/README.md. Captions are drawn in the page: do not add them again with comp_anim.py. Speed-up 1.25x at the end as usual.
+
+2D version: zuk2d/ (same poses, redrawn by toon.py from zuk3d), bg/office_night_2d.jpg (toonbg.py), demo_trial_2d.html. 2D and 3D days alternate as before; save "style" "2d" or "3d" in posted.json.
