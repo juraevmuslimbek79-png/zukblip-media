@@ -1,5 +1,7 @@
 # 2D DAYS (updated 2026-12-28): use the Zuk poses in puppet/zuk2d/ with puppet/puppet.js, same recipe as puppet/README.md. Working example: puppet/demo_trial_2d.html
-- Backgrounds: build and render stills like on 3D days, then puppet/toonbg.py <in> <out> turns them into painted-cartoon backgrounds with ink lines. Props and other characters: render, then puppet/toon.py style, or draw them on the canvas with thick dark outlines and flat colours in the same look.
+- Backgrounds (owner asked for a more beautiful 2D, 2026-12-28): draw every set by hand as vector art in the style of puppet/set_office2d.js: clean flat shapes, coloured (not black) outlines, many props, warm painted light from lamps, purple shadows, small moving details. toonbg.py on Blender stills is only a fallback for hard objects.
+- Zuk: poses blink by themselves (<pose>_b.png); pass rim (light colour from the scene, e.g. laptop blue, sunset) and rimW:13 so he stands out from the background.
+- pack.py makes the assets.js for a page (poses, meta, voice loudness). Props and other characters: render, then puppet/toon.py style, or draw them on the canvas with thick dark outlines and flat colours in the same look.
 - The owner rejected the simple code-drawn Zuk of toon2d.js: do NOT use toon() for characters. sign(), cam(), shape(), talk() and render2d.js are still fine.
 - No paid AI image/video credits.
 Everything below is older; the rules above win.

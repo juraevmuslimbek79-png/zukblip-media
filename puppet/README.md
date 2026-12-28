@@ -9,4 +9,4 @@ Daily video recipe:
 2. Zuk is the storyteller and acts inside the story: change pose or shot every 1-2.5 s, large in frame, lit with tint. Other characters need the same 3D quality (Blender models), not stick figures.
 3. Hook, script, facts and length rules: VIEWS RULES in pipeline3d/README.md. Captions are drawn in the page: do not add them again with comp_anim.py. Speed-up 1.25x at the end as usual.
 
-2D version: zuk2d/ (same poses, redrawn by toon.py from zuk3d), bg/office_night_2d.jpg (toonbg.py), demo_trial_2d.html. 2D and 3D days alternate as before; save "style" "2d" or "3d" in posted.json.
+2D version: zuk2d/ (same poses, redrawn by toon.py from zuk3d), set_office2d.js (vector background), demo_trial_2d.html. 2D and 3D days alternate as before; save "style" "2d" or "3d" in posted.json.
