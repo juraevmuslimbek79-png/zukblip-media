@@ -39,6 +39,7 @@ The owner compared the old flat look with LOOK 5.6 and asked for all new videos 
 HOCKEY ARENA TEMPLATE: anim_octopus.py — reuses anim_hotel.py prefix; indoor rink (lines, faceoff rings, rounded boards, goals), 12-row stands with ~3,000 instanced crowd figures on bobbing row empties, roof + area lights (SUN off indoors), Eastern Market shop row + fish stall at x=300, posable NURBS-arm octopus mkocto()/pose()/put(), Stanley Cup, idea bulb, numbered arm signs facecam(). Characters: chars14.py (hock, hockw, pete, jerry, crew). Audio: aud_octopus.py. SPP=4 ~7.5 s/frame, 401 frames = 50 min (+3.5 min scene build).
 
 LIGHTHOUSE TEMPLATE: anim_lighthouse.py — reuses anim_hotel.py beach; spiral-striped lighthouse (spiral() object-space material), steel frame, roller dollies, push jacks pushj(), keepers' house, night beam. sgn(o,lt,s) puts a sign in the camera's upper third facing it (no edge-on/off-frame signs). ~6-9 s/frame, 518 frames = 60 min. Audio: aud_lighthouse.py.
+UPLOAD QUOTA (2026-12-28): Zapier gave 429 and Metricool gave 'Quota exceeded: Video Uploads per day' until the YouTube quota reset at midnight Pacific = 13:00 Tashkent (12:00 in US summer time). If both fail, wait until 13:02 and retry Zapier once; it worked at once.
 UPLOAD FALLBACK: if Zapier upload_video says 'throttled', schedule through Metricool createScheduledPost (blogId 7681146, network youtube, youtubeData type 'short', madeForKids false, timezone Asia/Tashkent).
 
 # ZukBlip 3D animated Shorts (Blender, CPU) — daily workflow
