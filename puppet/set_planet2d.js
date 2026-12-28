@@ -4,8 +4,7 @@ function sh(c,f,p,lw=4,st=LP){c.beginPath();p(c);if(f){c.fillStyle=f;c.fill()}if
 const pp=(c,q)=>{q.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()};
 const blob=(c,x,y,rx,ry,s,n=9)=>{const P=[];for(let i=0;i<n;i++){const a=i/n*6.283,k=1+.09*Math.sin(s*7+i*2.7);P.push([x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k])}c.moveTo((P[n-1][0]+P[0][0])/2,(P[n-1][1]+P[0][1])/2);for(let i=0;i<n;i++){const q=P[(i+1)%n];c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+q[0])/2,(P[i][1]+q[1])/2)}c.closePath()};
 function eye(c,x,y,r,t,seed,look=[0,0]){const b=((t+seed*1.7)%3.3)<.13;sh(c,b?'#c98bb5':'#fffef6',c=>c.arc(x,y,r,0,7));if(b)sh(c,null,c=>{c.moveTo(x-r,y);c.quadraticCurveTo(x,y+r*.5,x+r,y)});else{c.fillStyle=LP;c.beginPath();c.arc(x+look[0]*r*.45,y+look[1]*r*.45,r*.2,0,7);c.fill()}}
-let PST=null;
-function planetStatic(){const k=document.createElement('canvas');k.width=1300;k.height=2200;const c=k.getContext('2d');c.translate(74,60);
+function planetDraw(c){
  ['#4aa7a5','#5fb7ab','#7bc7ae','#9dd6b0','#c3e3b1','#e4ecb4'].forEach((f,i)=>{c.fillStyle=f;c.beginPath();c.moveTo(-80,i?i*205-90:-70);for(let x=-80;x<=1240;x+=110)c.quadraticCurveTo(x+55,(i?i*205-90:-70)+(i?((x+80)/110+i)%2?-26:26:0),x+110,i?i*205-90:-70);c.lineTo(1240,2200);c.lineTo(-80,2200);c.fill()});
  for(let i=0;i<46;i++){c.fillStyle='rgba(255,255,240,.8)';c.beginPath();c.arc(-60+(i*271)%1280,-50+(i*149)%520,2+i%3,0,7);c.fill()}
  // moons
@@ -17,9 +16,8 @@ function planetStatic(){const k=document.createElement('canvas');k.width=1300;k.
  // ground
  sh(c,'#a8688f',c=>{c.moveTo(-80,1190);c.quadraticCurveTo(200,1130,520,1190);c.quadraticCurveTo(860,1240,1240,1170);c.lineTo(1240,2200);c.lineTo(-80,2200);c.closePath()});sh(c,'#b97a9d',c=>{c.moveTo(-80,1420);c.quadraticCurveTo(300,1350,640,1420);c.quadraticCurveTo(960,1480,1240,1400);c.lineTo(1240,2200);c.lineTo(-80,2200);c.closePath()},3,'#81496d');
  for(const[x,y,r]of[[150,1330,72],[930,1395,60],[60,1840,110],[1010,1790,150],[520,1960,120],[620,1300,40]]){sh(c,'#cd90b0',c=>c.ellipse(x,y,r*1.16,r*.36,0,0,7));sh(c,'#7d4568',c=>c.ellipse(x,y+3,r*.9,r*.24,0,0,7),3)}
- for(let i=0;i<30;i++){const x=-60+(i*233)%1270,y=1260+(i*97)%900;sh(c,i%3?'#cd90b0':'#8f5479',c=>c.ellipse(x,y,9+i%4*4,5+i%3*2,0,0,7),3)}
- return k}
-function planetBg(c,t,o={}){PST=PST||planetStatic();c.drawImage(PST,-74,-60);
+ for(let i=0;i<30;i++){const x=-60+(i*233)%1270,y=1260+(i*97)%900;sh(c,i%3?'#cd90b0':'#8f5479',c=>c.ellipse(x,y,9+i%4*4,5+i%3*2,0,0,7),3)}}
+function planetBg(c,t,o={}){planetDraw(c);
  // flying creature
  {const x=1250-((t*95+260)%1500),y=470+Math.sin(t*2)*26,f=Math.sin(t*13);for(const d of[-1,1])sh(c,'#8d7cc4',c=>{c.moveTo(x+d*20,y);c.quadraticCurveTo(x+d*70,y-70*f,x+d*122,y-34*f);c.quadraticCurveTo(x+d*70,y-10*f,x+d*20,y+16)});sh(c,'#a795da',c=>c.ellipse(x,y+6,44,32,0,0,7));eye(c,x-12,y-2,15,t,1,[-1,0]);sh(c,null,c=>{c.moveTo(x-26,y+20);c.quadraticCurveTo(x-10,y+28,x+6,y+18)},3);for(let i=0;i<3;i++)sh(c,null,c=>{c.moveTo(x-10+i*14,y+36);c.quadraticCurveTo(x-10+i*14+8*Math.sin(t*6+i),y+56,x-6+i*14,y+70)})}
  // eye-stalk plants
@@ -27,6 +25,7 @@ function planetBg(c,t,o={}){PST=PST||planetStatic();c.drawImage(PST,-74,-60);
  sh(c,'#4d8a5b',c=>blob(c,78,1296,120,38,3));sh(c,'#4d8a5b',c=>blob(c,470,1238,74,22,4));
  // little walker crossing
  {const x=-120+((t*70+330)%1400),y=1262,b=Math.abs(Math.sin(t*9))*9;for(let i=0;i<4;i++)sh(c,null,c=>{c.moveTo(x-24+i*16,y-14-b);c.lineTo(x-24+i*16+9*Math.sin(t*9+i*1.6),y+14)},6);sh(c,'#e7c75c',c=>blob(c,x,y-42-b,44,34,6));eye(c,x+16,y-54-b,13,t,5,[1,0]);sh(c,null,c=>{c.moveTo(x+10,y-28-b);c.lineTo(x+32,y-31-b)},3)}
+ if(o.robot===false)return;
  // pay robot
  const ov=o.over,j=ov?Math.sin(t*47)*4:0,b=Math.sin(t*2.6)*6;c.save();c.translate(j,0);c.fillStyle='rgba(70,30,70,.35)';c.beginPath();c.ellipse(976,1322,170,26,0,0,7);c.fill();
  sh(c,'#6c7488',c=>c.roundRect(866,1262,220,56,26));for(let i=0;i<3;i++)sh(c,'#a9b2c2',c=>c.arc(904+i*72,1290,17,0,7),3);sh(c,'#8b95a8',c=>pp(c,[[936,1262],[1016,1262],[1006,1160],[946,1160]]));
