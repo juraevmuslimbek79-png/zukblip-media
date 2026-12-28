@@ -1,3 +1,7 @@
+# STYLE ROTATION (owner's decision, 2026-12-28): one day 2D, next day 3D
+Last "style" in posted.json is "3d" -> today is 2D: follow pipeline2d/README.md. Last is "2d" -> today is 3D: this file. Save "style" with every new entry.
+On 3D days Zuk stars too, like the left half of pipeline2d/ref/zuk_3d_left_2d_right.jpg: build him once as a real posable 3D model (round head, big eyes with lids, one eyebrow, orange mohawk, tiger-stripe hoodie, bone necklace, chunky white sneakers, arms/legs with elbows and knees, talking mouth) in pipeline3d/zuk3d.py and reuse it instead of a flat billboard. Other people may stay billboards.
+
 # VIEWS RULES (owner's decision, 2026-12-24): break the 1k-views wall
 Data (vidIQ, Nov-Dec 2026): 36 of the last 40 Shorts stopped at 900-1,900 views (4 more stayed below 700); only "The Best Hitter Never Watched the Ball" broke out (14.5k). ~40% of viewers swipe away in the FIRST SECOND
 (engaged views ~55-65% of views), while the viewers who stay watch 60-100%. Sports/everyday topics beat engineering/military topics.

@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Poppins;src:url(../pipeline/Poppins-Bold.ttf);font-weight:900}body{margin:0}</style><canvas id=v width=1080 height=1920></canvas><script src=toon2d.js></script><script>
+const c=v.getContext('2d');
+function office(t){let g=c.createLinearGradient(0,0,0,1400);g.addColorStop(0,'#6b3f22');g.addColorStop(1,'#8c5630');c.fillStyle=g;c.fillRect(-400,-200,1900,1700);for(let x=-400;x<1500;x+=110){c.strokeStyle='rgba(40,18,8,.45)';c.lineWidth=6;c.beginPath();c.moveTo(x,-200);c.lineTo(x,1400);c.stroke()}
+ shape(c,'#25284f',c=>c.rect(560,330,470,420),14);c.fillStyle='#4d4a86';for(let i=0;i<6;i++)c.fillRect(580+i*75,600-((i*53)%130),52,150+((i*53)%130));for(let y=345;y<740;y+=48)shape(c,'#a06a3c',c=>c.rect(556,y,478,17),5);
+ c.fillStyle='#4a2a20';c.fillRect(-400,1400,1900,900);shape(c,'#a23c34',c=>c.ellipse(520,1610,640,150,0,0,7),10);shape(c,'#d9a45a',c=>c.ellipse(520,1610,560,120,0,0,7),6);shape(c,'#a23c34',c=>c.ellipse(520,1610,535,108,0,0,7),0);
+ g=c.createRadialGradient(330,250,20,330,700,900);g.addColorStop(0,'rgba(255,214,130,.5)');g.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=g;c.fillRect(-400,-200,1900,2200)}
+function bill(x,y,r){c.save();c.translate(x,y);c.rotate(r);c.scale(1,.75+.25*Math.sin(r*3));shape(c,'#9cc277',c=>c.roundRect(-62,-33,124,66,8),7);shape(c,'#c9e2a6',c=>c.arc(0,0,18,0,7),5);c.restore()}
+window.renderAt=t=>{c.fillStyle='#000';c.fillRect(0,0,1080,1920);
+ cam(c,{x:lerp(560,530,ease(t/3)),y:960,z:lerp(1.02,1.1,ease(t/3))},()=>{office(t);
+  shape(c,'#8a4526',c=>c.roundRect(70,900,560,640,90),12);
+  toon(c,{look:'zuk',x:350,y:1650,s:1.12,t,sit:true,mood:'angry',mouth:t%1<.5?'grit':.7,gaze:[.8,.1],legL:[-.55,0],legR:[.55,.05],armL:[-.6,.5],armR:[1.5+.5*Math.sin(t*9),1.7+.4*Math.sin(t*9-1)],lean:.04*Math.sin(t*9),tilt:.06});
+  shape(c,'#a0522d',c=>c.roundRect(30,1240,110,330,44),12);
+  shape(c,'#5b2f1c',c=>c.rect(690,1330,520,300),12);shape(c,'#7a4226',c=>c.rect(660,1300,560,46),12);
+  shape(c,'#3b3f4a',c=>poly(c,[[770,1020],[1060,1000],[1040,1290],[790,1290]]),12);shape(c,'#1c57a8',c=>poly(c,[[792,1042],[1036,1024],[1020,1270],[808,1270]]),6);
+  c.fillStyle='#8fd6ff';c.beginPath();c.roundRect(850,1095,130,110,24);c.fill();c.fillStyle='#1c57a8';c.beginPath();c.arc(888,1138,11,0,7);c.arc(942,1138,11,0,7);c.fill();c.strokeStyle='#1c57a8';c.lineWidth=8;c.beginPath();c.arc(915,1190,20,PI*1.15,PI*1.85);c.stroke();
+  for(let i=0;i<6;i++){const u=(t*1.2+i/6)%1;bill(lerp(640,900,u),lerp(1080,1130,u)-260*Math.sin(u*PI),t*4+i*2)}});
+ sign(c,'PAY THE AI?!',540,250,104,t*3+1)}
+window.sheet=()=>{c.fillStyle='#7fc4d6';c.fillRect(0,0,1080,1920);const S=.62;[['zuk',{mood:'annoyed'}],['zuk',{mood:'shock',mouth:.9,armL:[-2.4,-2.7],armR:[2.4,2.7]}],['zuk',{mood:'happy',mouth:'smile',armR:[1.6,1.7],handR:'point'}],['blip',{mood:'happy',mouth:'smile'}],['man',{mood:'sad',mouth:'sad'}],['blip',{mood:'shock',mouth:.8,armL:[-.8,-2.6],armR:[.8,2.6],legL:[-.5,.2],legR:[.5,-.4]}]].forEach(([l,o],i)=>{const x=200+(i%3)*340,y=860+(i/3|0)*900;shadow(c,x,y+34,120);toon(c,{look:l,x,y,s:S,t:1,...o})})}
+</script>
