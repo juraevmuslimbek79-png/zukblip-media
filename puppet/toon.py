@@ -1,6 +1,6 @@
 # python3 toon.py <in_dir> <out_dir>: redraws the 3D poses as flat 2D cartoon art (palette regions + smooth ink lines + one cel shadow). No AI, no credits.
 import cv2,numpy as np,sys,glob,os,shutil
-I,O=sys.argv[1:3]
+I,O=sys.argv[1:3]; FLAT=len(sys.argv)>3 and sys.argv[3]=='flat'   # flat = thin even lines, almost no shading (sci-fi sitcom look)
 P=[('skin', [(235,165,120),(205,130,90),(250,195,155),(170,100,65),(225,140,100),(185,108,68),(150,86,56),(200,112,70)], (246,196,156),(222,154,122)),
    ('orng', [(215,95,25),(180,70,15),(235,120,40),(150,55,12),(200,60,15)],        (245,124,32),(208,86,26)),
    ('dark', [(35,22,18),(60,32,20),(20,16,16),(75,38,18)],                         (43,27,24),(43,27,24)),
@@ -8,6 +8,9 @@ P=[('skin', [(235,165,120),(205,130,90),(250,195,155),(170,100,65),(225,140,100)
    ('shoe', [(215,200,185),(180,165,150),(150,135,122),(235,222,208)],              (246,238,222),(204,194,190)),
    ('whit', [(250,248,245),(238,234,230),(208,194,180),(182,166,152)],                                        (255,255,252),(255,255,252)),
    ('red',  [(120,25,20),(90,15,15),(160,60,50),(190,85,75)],                       (196,62,70),(196,62,70))]
+if FLAT:
+    F={'skin':((243,205,176),(231,187,157)),'orng':((235,132,56),(220,115,44)),'dark':((52,38,40),(52,38,40)),'pant':((82,93,118),(71,80,104)),'shoe':((240,238,230),(222,220,214)),'whit':((255,255,253),(255,255,253)),'red':((205,92,98),(205,92,98))}
+    P=[(n,src)+F[n] for n,src,_,_ in P]
 lab=lambda c:cv2.cvtColor(np.uint8(c).reshape(-1,1,3),cv2.COLOR_RGB2LAB).astype(np.float32).reshape(-1,3)
 for f in sorted(glob.glob(I+'/*.png')):
     nm=os.path.basename(f)
@@ -24,7 +27,7 @@ for f in sorted(glob.glob(I+'/*.png')):
     Cf=np.stack([cv2.GaussianBlur((np.exp(-d/9)).astype(np.float32),(0,0),2.2) for d in D]); lb=np.where((fy>.115)&(fy<.34),cv2.medianBlur(Cf.argmax(0).astype(np.uint8),7),lb).astype(np.uint8); lb[(lb==2)&(fy<.105)]=1
     sil=cv2.GaussianBlur((a>128).astype(np.float32),(0,0),3)>.5
     for k in range(len(P)):                                      # drop specks
-        n,cc,st,_=cv2.connectedComponentsWithStats((lb==k).astype(np.uint8)); small=np.isin(cc,[i for i in range(1,n) if st[i,4]<{5:120,2:420,1:700}.get(k,260)])
+        n,cc,st,_=cv2.connectedComponentsWithStats((lb==k).astype(np.uint8)); small=np.isin(cc,[i for i in range(1,n) if st[i,4]<({5:120,2:900,1:1100} if FLAT else {5:120,2:420,1:700}).get(k,260)])
         if small.any(): q=C.copy(); q[k]=-1; lb=np.where(small,q.argmax(0),lb).astype(np.uint8)
     K=np.ones((9,9),np.uint8)
     def fix(k,to,ok,mx):                                          # recolour small areas that sit in the wrong neighbourhood
@@ -40,18 +43,19 @@ for f in sorted(glob.glob(I+'/*.png')):
     for i in range(1,n):
         if st[i,1]+st[i,3]<h*.125: lb[cc==i]=1
     fix(0,4,lambda v:sh(v,4)>.3 and not sh(v,3)>.05,5200)
+    lb[(lb==5)&(fy>.355)&(fy<.42)]=2; lb[(lb==6)&(fy>.342)]=2; fix(6,2,lambda v:sh(v,1)>.01 or sh(v,0)<.02 and sh(v,5)<.02,1e9)
     l=L[...,0]; ll=cv2.GaussianBlur(l,(0,0),17); out=np.zeros((h,w,3),np.float32)
     for k,(n,_,c,sh) in enumerate(P):
         m=lb==k
         if not m.any(): continue
-        thr=np.percentile(ll[m&sil],27) if (m&sil).any() else 0; q=cv2.GaussianBlur((ll<thr).astype(np.float32),(0,0),6)>.5
+        thr=np.percentile(ll[m&sil],14 if FLAT else 27) if (m&sil).any() else 0; q=cv2.GaussianBlur((ll<thr).astype(np.float32),(0,0),6)>.5
         out[m]=np.where(q[m][:,None],np.float32(sh),np.float32(c))
     ed=np.zeros((h,w),np.float32)                                 # ink lines between colour areas (stripes stay line-free)
     g=lb.copy(); g[(g==2)&(fy>.28)&(fy<.66)]=1
-    e=(cv2.morphologyEx(g,cv2.MORPH_GRADIENT,np.ones((3,3),np.uint8))>0).astype(np.uint8); ed=np.maximum(ed,cv2.GaussianBlur(cv2.dilate(e,cv2.getStructuringElement(2,(5,5))).astype(np.float32),(0,0),1.3))
+    e=(cv2.morphologyEx(g,cv2.MORPH_GRADIENT,np.ones((3,3),np.uint8))>0).astype(np.uint8); ed=np.maximum(ed,cv2.GaussianBlur(cv2.dilate(e,cv2.getStructuringElement(2,(3,3) if FLAT else (5,5))).astype(np.float32),(0,0),1.3))
     dg=cv2.GaussianBlur(l,(0,0),3.2)-cv2.GaussianBlur(l,(0,0),6.5); cr=(fy<.80)&(dg<-5.0)&~np.isin(lb,(1,2)); n,cc,st,_=cv2.connectedComponentsWithStats(cr.astype(np.uint8)); cr=np.isin(cc,[i for i in range(1,n) if st[i,4]>(420 if st[i,1]>h*.8 else 200) and max(st[i,2],st[i,3])>(52 if st[i,1]>h*.8 else 28)]); ed=np.maximum(ed,cv2.GaussianBlur(cr.astype(np.float32),(0,0),1.4))
     ed=np.clip((ed-.35)*3.2,0,1)[...,None]; ink=np.float32((29,20,18)); out=out*(1-ed)+ink*ed
-    sm=((lb==4)&sil).astype(np.uint8); n,cc,st,_=cv2.connectedComponentsWithStats(sm); R=np.zeros((h,w),np.float32); T=lambda *p:cv2.polylines(R,[np.array(p,np.int32)],False,1.,8,cv2.LINE_AA)
+    sm=((lb==4)&sil).astype(np.uint8); n,cc,st,_=cv2.connectedComponentsWithStats(sm); R=np.zeros((h,w),np.float32); T=lambda *p:cv2.polylines(R,[np.array(p,np.int32)],False,1.,6 if FLAT else 8,cv2.LINE_AA)
     for i in range(1,n):                                          # sneakers: rubber sole, tread, laces
         if st[i,4]<9000: continue
         x,y,ww,hh=st[i,:4]; c=cc==i; cols=np.arange(x+6,x+ww-6); top=np.array([np.where(c[:,q])[0][0] for q in cols]); bot=np.array([np.where(c[:,q])[0][-1] for q in cols]); bs=cv2.GaussianBlur(bot.astype(np.float32).reshape(1,-1),(0,0),14).ravel(); ln=bs-46
@@ -63,7 +67,7 @@ for f in sorted(glob.glob(I+'/*.png')):
         if wide: k=int(.80*len(cols)); T((cols[k]-34,ln[k]-4),(cols[k]-26,(top[k]+ln[k])/2-8),(cols[k],top[k]+8))
         else: T((x+ww*.22,ln[int(.2*len(cols))]-4),(x+ww*.5,y+hh*.60),(x+ww*.80,ln[int(.8*len(cols))]-4))
     R=np.clip(cv2.GaussianBlur(R,(0,0),.9),0,1)[...,None]*sm[...,None]; out=out*(1-R)+ink*R
-    A=sil.astype(np.uint8); outer=cv2.dilate(A,cv2.getStructuringElement(2,(15,15))); al=cv2.GaussianBlur(outer.astype(np.float32),(0,0),1.2); inn=cv2.GaussianBlur(A.astype(np.float32),(0,0),1.2)[...,None]; out=ink*(1-inn)+out*inn
+    A=sil.astype(np.uint8); outer=cv2.dilate(A,cv2.getStructuringElement(2,(9,9) if FLAT else (15,15))); al=cv2.GaussianBlur(outer.astype(np.float32),(0,0),1.2); inn=cv2.GaussianBlur(A.astype(np.float32),(0,0),1.2)[...,None]; out=ink*(1-inn)+out*inn
     cv2.imwrite(f'{O}/{nm}',np.dstack([out[...,::-1],al*255]).astype(np.uint8))
     n,cc,st,_=cv2.connectedComponentsWithStats((lb==5).astype(np.uint8)); eyes=sorted([i for i in range(1,n) if st[i,4]>1500 and st[i,1]>h*.12],key=lambda i:st[i,1]+st[i,3]/2)[:2]; bl=out.copy()
     for i in eyes:
