@@ -71,6 +71,11 @@ Per video (one per day):
  4. Scene: write anim_<name>.py modelled on anim.py (exec animbase.py; scene builders in plates.py style: pbr(), flat(), box(), prism(),
     kv2(), trees_row(), tufts(), billboard characters from ch/*.png with *_talk variants for talking). T[] = scene start times = VO line starts (vo.json).
     REAL ANIMATION is required (never a slideshow): moving camera every scene, moving objects, talking/bobbing characters, light changes.
+    CAMERA DISTANCE RULE (user feedback 2026-12-29, MUST follow): shots were too close. Keep AIR in every shot:
+      - Default to wide/establishing shots: subject (building, ship, machine, crowd) takes at most ~50-60% of frame height, with sky and ground visible around it.
+      - Pull camera back ~1.5-2x from what feels natural; prefer 24-28mm lens at distance over moving the camera close. Close-ups only for a face/talking beat, max ~2 s, then cut back wide.
+      - Space objects apart in the set: buildings, props, vehicles and characters must not crowd each other or the lens; leave clear gaps and depth (foreground / mid / background).
+      - On the STEP=50 preview contact sheet, reject any frame where the subject touches the frame edges or fills the frame.
     Make new character PNGs by extending chars2.py. Keep characters inside the camera frame (vertical 9:16, hFOV ~42deg at 26mm).
     First render a preview with STEP=50 (12fps frames) and look at a contact sheet; fix framing (trees/poles blocking camera, characters off-frame) before the full render.
  5. Full render: 540x960, 8 spp, 12 fps (~9-13 s/frame, ~2 h for 50 s). Run with nohup and poll; keep the turn alive until it finishes.
