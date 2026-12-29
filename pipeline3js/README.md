@@ -13,3 +13,11 @@ Real-time style 3D rendered on the CPU: about 2 s/frame at 540p, 4-5 s/frame at 
 - Set up: mkdir work folder; copy these files, pipeline/Poppins-Bold.ttf and puppet/zuk3d as zuk/; npm i three esbuild; npx esbuild main.js --bundle --minify --outfile=out.js
 - Stills: node shot.js p 540 0,1.5,3 ; full: nohup node shot.js f 1080 all 0 10.5 24 ; sound: aud_train.py (run with PYTHONPATH=../pipeline)
 - Textures: Poly Haven CC0 (weathered_planks, rock_face).
+
+# BALLPARK + CARTOON PEOPLE TEMPLATE (best starting point, 2026-12-29): pipeline3js/potato/
+Whole 38 s story with 18 shots. Start from it: bash pipeline3js/setup.sh <name>, then copy potato/* (and potato/tex/*) over the work folder, edit shots.js, run `bash b.sh 0,1.5,3` (joins the parts into main.js, builds, stills + contact sheet a.jpg; fix the cd path at its top; W=1080 and N=columns).
+- world.js: twilight ballpark (striped grass + dirt + chalk in one shader, moving grass blades, stands with ~2,000 bobbing fans, roof lamps, ads, scoreboard, light towers, trees). wx() = material with haze, rim light, bump.
+- actors.js: person({shirt,pants,cap,skin,num,belly,stache,helmet,mask..}) = jointed 3D cartoon people; .set({p,y,lean,aL,aR,lL,lR,m(outh),mood,wide,hd,gz}). Props: potato (uP = how much is peeled, uR = roundness), baseball, mitts, banner, 50-potato sack. zk(pose,...) in shots.js = Zuk card, returns a function that gives the 3D position of his hand. Pose 'T' = lip-sync.
+- sets.js: night kitchen (KIT, x=300), manager's office (OFF, x=600), dust, confetti, fireworks.
+- shots.js: SH list [start, (local time, 0..1, t) => [camera, target, fov, shake]], SG = signs, captions from tl.json (lines + env = loudness per 1/24 s). Hide/show is automatic.
+- Speed: ~1 s/frame at 540, ~3 s/frame at 1080. Canvas textures need the Poppins font first (index.html loads it before out.js). In shots looking at +z, screen right is -x.
