@@ -1,4 +1,13 @@
-# HIGH-QUALITY 3D LOOK (three.js, approved reference: owner's Instagram reel, 2026-12-28). Trial scene: train on a collapsing trestle
+# THE 3D LOOK FOR EVERY 3D DAY (owner approved 2026-12-29: "zooor, endi shunaqa stilda qil"). Replaces the Blender look.
+Watch demo_train.mp4 (contact sheet) first: that is the quality bar. The train is only an example: build the set, props and shots of TODAY'S story to the same standard. Do not reuse the train scene as a video.
+Quality bar: PBR materials with wear (wx()), detailed hero object (dozens of parts, no plain boxes), real depth with haze, a clear light idea (low sun, lamps, night windows), weather or particles that fit the place (snow, dust, rain, steam, confetti), bloom + colour grade, and one big physical event (something falls, breaks, bursts, floods).
+Daily recipe:
+1. bash pipeline3js/setup.sh <name>; edit main.js. For stories in other places replace snow by dust/wetness in wx(), change airCol() colours, SUN, terrain and trees. More CC0 textures: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/<slug>/<slug>_<diff|nor_gl|rough>_1k.jpg (works with curl).
+2. VO: Speko lines -> pipeline/vo_build2.py (gaps .15) -> pipeline3d/retime.py -> vo.json; shot starts = line starts. Cut or strong camera move every 2-3 s, 8-12 shots, several sets if the story needs them. Zuk (puppet/zuk3d cards) large in frame in most shots, pose change every 1-2.5 s, talking = swap calm/talk/oh by voice loudness. Other people and animals: real 3D models built in code, not sticks.
+3. Frame 0 = money shot, large, moving. Signs, one-word captions (y~1375 of 1920) and the SUBSCRIBE button (y~1555, last 4 s): draw them on a 2D canvas over the WebGL frame, same style as puppet/blow.html.
+4. Stills at 540 for every shot -> python3 sheet.py p a.jpg 4 480 -> fix -> full render 1080 at 24 fps in the background (4-6 s/frame; about 60-75 min for a 35 s voice track; use width 720 if it would take over 90 min). One render at a time, 2 cores only.
+5. Sound: aud_train.py shows synthesized effects; mix with the voice. Play the 24 fps frames at 30 fps and atempo=1.25 (see puppet/finish2d.sh).
+
 Real-time style 3D rendered on the CPU: about 2 s/frame at 540p, 4-5 s/frame at 1080x1920. No AI credits.
 - main.js: PBR materials with wx() = snow/dirt on up-facing parts + haze lit by the low sun; displaced mountains gnd(); instanced trees; every bridge timber falls on its own (beams/fallT); detailed steam locomotive; lit smoke billows (smk); snowfall (flk); bloom + colour grade; camera shots in cam(t) with hard cuts (CUT). Zuk = approved puppet/zuk3d cut-outs on a card lit like the scene.
 - Set up: mkdir work folder; copy these files, pipeline/Poppins-Bold.ttf and puppet/zuk3d as zuk/; npm i three esbuild; npx esbuild main.js --bundle --minify --outfile=out.js

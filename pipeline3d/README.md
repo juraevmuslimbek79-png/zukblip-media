@@ -1,6 +1,10 @@
 # STYLE ROTATION (owner's decision, 2026-12-28): one day 2D, next day 3D
-Last "style" in posted.json is "3d" -> today is 2D: follow pipeline2d/README.md. Last is "2d" -> today is 3D: this file. Save "style" with every new entry.
+Last "style" in posted.json is "3d" -> today is 2D: follow pipeline2d/README.md. Last is "2d" -> today is 3D: follow pipeline3js/README.md (owner's decision, 2026-12-29: new high-quality three.js look; it replaces LOOK 5.6 and the Blender recipe below). Save "style" with every new entry.
 Zuk's approved look and the current recipe are in puppet/README.md: READ IT FIRST, it overrides the character and look notes below.
+
+# SCRIPTS (owner's request, 2026-12-29: learn from scripts real people wrote)
+Before writing, read the transcripts of 2-3 Shorts by other channels that far beat their own channel average on a similar kind of story (vidiq_outliers, then vidiq_video_transcript). Note only the structure: hook type, when each twist lands, sentence length, how the ending loops. Then tell our own verified story in completely new sentences. Never copy, translate or lightly reword someone's lines, and never retell the same video shot by shot: that is their copyrighted text, and YouTube can limit or demonetize reused content.
+Write like a person talking: short everyday words, one idea per line, BUT/SO turns, a small joke in Zuk's grumpy voice, no textbook phrases.
 
 # VIEWS RULES (owner's decision, 2026-12-24): break the 1k-views wall
 Data (vidIQ, Nov-Dec 2026): 36 of the last 40 Shorts stopped at 900-1,900 views (4 more stayed below 700); only "The Best Hitter Never Watched the Ball" broke out (14.5k). ~40% of viewers swipe away in the FIRST SECOND
