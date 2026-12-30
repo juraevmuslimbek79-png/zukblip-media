@@ -1,3 +1,6 @@
+# NEWEST 2D TEMPLATE (2026-12-30, "snowplow"): copy puppet/snowplow.html
+- puppet/common2d.js = shared cam(), sign(), steam(), captions, SUBSCRIBE, renderAt (page only defines SC, HOT, SUBT). puppet/set_snow2d.js = snowy football stadium snowBg(), goalpost(), player() (helmeted, col/num/run/rot/arms), tractor() with spinning brush, football(), patch(), flakes(). duo.js got new people: inm (striped shirt), coach, ref. Audio: pipeline/aud_snowplow.py. If retime.py gets HTTP 429 from Hugging Face, skip it: the vo_build2.py word times are good enough.
+
 # CURRENT 2D RECIPE (first used 2026-12-28, "blow"): vector Zuk + Blip, copy puppet/blow.html
 - puppet/duo.js: actor(c,{who:'zuk'|'blip'|'ump'|'mgr',pose,mood,...}) (sharp vector rig, add people by adding a PAL entry with plain/hat/stache/brow), crawl() = Zuk on hands and knees blowing (mood 'blow'), glove. puppet/set_dome2d.js: indoor ballpark with moving crowd, mammoth fan, scoreboard board(), ball(), wind(), dust().
 - Steps: Speko lines -> pipeline/vo_build2.py (gaps .15) -> pipeline3d/retime.py -> cd puppet; python3 pack_tl.py <name> <END> -> write <name>.html (scene list SC, signs, captions and SUBSCRIBE drawn in the page) -> pipeline/aud_<name>.py -> S=<scratch> bash puppet/finish2d.sh <name> <END> (24 fps frames played at 30 = 1.25x). A full render takes about 30 s, so spend time on acting and new sets.

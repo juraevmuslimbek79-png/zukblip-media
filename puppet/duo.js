@@ -7,14 +7,18 @@ const PAL={zuk:{top:'#ee8433',mark:'#35262a',pants:'#56627f',skin:'#f3c9a5',shad
  blip:{top:'#5bb7a6',mark:'#2f7f78',pants:'#c98a4a',skin:'#f6d3b4',shade:'#e3ae8b',shoe:'#e2574f',sole:'#f3efe2',lace:'#fff6e0'},
  // extra people: same rig, own colours (plain = no fur marks, hat, stache, brow)
  ump:{top:'#3b4668',mark:'#2b334d',pants:'#8b8fa0',skin:'#e6b48e',shade:'#c98f6c',shoe:'#3a3444',sole:'#8b8fa0',lace:'#cfd8dc',plain:1,hat:'#2b334d',hatText:'UMP',brow:'#3a2a26',stache:'#3a2a26'},
- mgr:{top:'#86b4d6',mark:'#5f8fb5',pants:'#e9e6da',skin:'#f0bfa0',shade:'#d99a7c',shoe:'#3a3444',sole:'#e9e6da',lace:'#fff',plain:1,hat:'#3f63a6',hatText:'KC',brow:'#d9d5cc',stache:'#d9d5cc'}};
+ mgr:{top:'#86b4d6',mark:'#5f8fb5',pants:'#e9e6da',skin:'#f0bfa0',shade:'#d99a7c',shoe:'#3a3444',sole:'#e9e6da',lace:'#fff',plain:1,hat:'#3f63a6',hatText:'KC',brow:'#d9d5cc',stache:'#d9d5cc'},
+ inm:{top:'#f3f0e6',stripe:'#35303f',pants:'#35303f',skin:'#f6d3b4',shade:'#e3ae8b',shoe:'#e2574f',sole:'#f3efe2',lace:'#fff6e0',plain:1},
+ coach:{top:'#3fa7a0',mark:'#2f7f78',pants:'#6c5a4a',skin:'#eab795',shade:'#cf9675',shoe:'#3a3444',sole:'#8b8fa0',lace:'#fff',plain:1,hat:'#ee8433',hatText:'MIAMI',brow:'#4a352e'},
+ ref:{vert:1,top:'#f3f0e6',stripe:'#2b2333',pants:'#f3f0e6',skin:'#c98f6c',shade:'#a87252',shoe:'#3a3444',sole:'#8b8fa0',lace:'#fff',plain:1,hat:'#2b2333',hatText:'REF',brow:'#2b2333'}};
+const stripes=(c,P,h)=>{if(!P.stripe)return;c.fillStyle=P.stripe;if(P.vert){for(let x=0;x<1200;x+=92)c.fillRect(x,-100,42,h*.62+60);return}for(let y=40;y<h*.62;y+=92)c.fillRect(-300,y,1800,44)};
 function bodyV(c,o){const B=BODY[o.pose],P=PAL[o.who];
  for(const[n,S]of B.shapes)if(n==='sil')dr(c,P.top,c=>S.forEach(q=>curve(c,q)),18);
- c.save();c.beginPath();for(const[n,S]of B.shapes)if(n==='sil')S.forEach(q=>curve(c,q));c.clip('evenodd');c.fillStyle=P.skin;c.fillRect(-50,B.h*.76,1200,400);
+ c.save();c.beginPath();for(const[n,S]of B.shapes)if(n==='sil')S.forEach(q=>curve(c,q));c.clip('evenodd');stripes(c,P,B.h);c.fillStyle=P.skin;c.fillRect(-50,B.h*.76,1200,400);
  for(const[n,S]of B.shapes){if(n==='sil')continue;
   if(n==='mark'){if(!P.plain)dr(c,P.mark,c=>S.forEach(q=>curve(c,q)),0);continue}
   if(n==='crease'){for(const q of S)dr(c,null,c=>open(c,q),7);continue}
-  if(n==='top'){dr(c,P.top,c=>S.forEach(q=>curve(c,q)),9);continue}
+  if(n==='top'){dr(c,P.top,c=>S.forEach(q=>curve(c,q)),9);if(P.stripe){c.save();c.beginPath();S.forEach(q=>curve(c,q));c.clip();stripes(c,P,B.h);c.restore();dr(c,null,c=>S.forEach(q=>curve(c,q)),9)}continue}
   dr(c,P[n],c=>S.forEach(q=>curve(c,q)),9);
   if(n==='shoe')for(const q of S){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<q.length;i+=2){x0=Math.min(x0,q[i]);x1=Math.max(x1,q[i]);y0=Math.min(y0,q[i+1]);y1=Math.max(y1,q[i+1])}const w=x1-x0,h=y1-y0;if(w<120)continue;const wide=w>h*1.2;
    c.save();c.beginPath();curve(c,q);c.clip();dr(c,P.sole,c=>{c.moveTo(x0-20,y1-52);c.quadraticCurveTo(x0+w/2,y1-(wide?44:36),x1+20,y1-(wide?66:48));c.lineTo(x1+20,y1+30);c.lineTo(x0-20,y1+30);c.closePath()},8);
