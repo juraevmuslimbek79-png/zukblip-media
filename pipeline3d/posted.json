@@ -159,5 +159,15 @@
   "url": "https://youtube.com/shorts/kssA6fKkRbs",
   "file": "videos/potato.mp4",
   "style": "3d"
+ },
+ {
+  "date": "2026-12-30",
+  "name": "snowplow",
+  "title": "The Snowplow That Won An NFL Game",
+  "topic": "Snowplow Game, Patriots 3-0 Dolphins, Foxborough Dec 12 1982",
+  "id": "hVUORGNfW2Y",
+  "url": "https://youtube.com/shorts/hVUORGNfW2Y",
+  "file": "videos/snowplow.mp4",
+  "style": "2d"
  }
 ]
