@@ -21,3 +21,9 @@ Whole 38 s story with 18 shots. Start from it: bash pipeline3js/setup.sh <name>,
 - sets.js: night kitchen (KIT, x=300), manager's office (OFF, x=600), dust, confetti, fireworks.
 - shots.js: SH list [start, (local time, 0..1, t) => [camera, target, fov, shake]], SG = signs, captions from tl.json (lines + env = loudness per 1/24 s). Hide/show is automatic.
 - Speed: ~1 s/frame at 540, ~3 s/frame at 1080. Canvas textures need the Poppins font first (index.html loads it before out.js). In shots looking at +z, screen right is -x.
+
+# DAYLIGHT 1915 FIELD + BIPLANE TEMPLATE (2026-12-31): pipeline3js/grapefruit/
+Sunny Florida ballpark: wooden grandstand with bunting and waving flags, 330 palms, beach + ocean (looks great from the air), old-time crowd in straw hats. Start: setup.sh <name>, copy potato/* and then grapefruit/* into the work folder (tex into tex/), then `python3 patch.py && python3 mk.py && bash b.sh 0,1.5,3` (fix the cd path in b.sh). patch.py turns the potato files into world/actors/sets.js, mk.py joins helpers + story.js (the shots) + signs into shots.js.
+- plane.js: detailed open pusher biplane PL (plane(pos,[yaw,pitch,roll],t)), seated pilot RUTH with goggles and flying scarf, wicker basket, grapefruit GF, wedges() + drops() burst, peel hat HAT, half fruit HALF.
+- zk(...,{wet:1}) = Zuk covered in juice splats (wetT paints them on his picture); {tilt:.35} for shots from above; lens(t) = juice on the camera glass.
+- Falling hero object: dist 2 m from the camera, below the sign (sign covers y 230-400 of 1920).
