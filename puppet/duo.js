@@ -10,7 +10,11 @@ const PAL={zuk:{top:'#ee8433',mark:'#35262a',pants:'#56627f',skin:'#f3c9a5',shad
  mgr:{top:'#86b4d6',mark:'#5f8fb5',pants:'#e9e6da',skin:'#f0bfa0',shade:'#d99a7c',shoe:'#3a3444',sole:'#e9e6da',lace:'#fff',plain:1,hat:'#3f63a6',hatText:'KC',brow:'#d9d5cc',stache:'#d9d5cc'},
  inm:{top:'#f3f0e6',stripe:'#35303f',pants:'#35303f',skin:'#f6d3b4',shade:'#e3ae8b',shoe:'#e2574f',sole:'#f3efe2',lace:'#fff6e0',plain:1},
  coach:{top:'#3fa7a0',mark:'#2f7f78',pants:'#6c5a4a',skin:'#eab795',shade:'#cf9675',shoe:'#3a3444',sole:'#8b8fa0',lace:'#fff',plain:1,hat:'#ee8433',hatText:'MIAMI',brow:'#4a352e'},
- ref:{vert:1,top:'#f3f0e6',stripe:'#2b2333',pants:'#f3f0e6',skin:'#c98f6c',shade:'#a87252',shoe:'#3a3444',sole:'#8b8fa0',lace:'#fff',plain:1,hat:'#2b2333',hatText:'REF',brow:'#2b2333'}};
+ ref:{vert:1,top:'#f3f0e6',stripe:'#2b2333',pants:'#f3f0e6',skin:'#c98f6c',shade:'#a87252',shoe:'#3a3444',sole:'#8b8fa0',lace:'#fff',plain:1,hat:'#2b2333',hatText:'REF',brow:'#2b2333'},
+ elec:{top:'#7a8f6a',mark:'#5d7050',pants:'#6c5a4a',skin:'#eab795',shade:'#cf9675',shoe:'#3a3444',sole:'#8b8fa0',lace:'#fff',plain:1,hat:'#8a6a48',hatText:'ϟ',brow:'#5a3a2a',stache:'#5a3a2a'},
+ city:{top:'#35436e',mark:'#2b334d',pants:'#35436e',skin:'#f0bfa0',shade:'#d99a7c',shoe:'#3a3444',sole:'#8b8fa0',lace:'#fff',plain:1,hat:'#27304f',hatText:'CITY',brow:'#8f6a3a',stache:'#8f6a3a'},
+ sailor:{top:'#e9eef6',stripe:'#3f63a6',pants:'#35436e',skin:'#dba27c',shade:'#bd8360',shoe:'#3a3444',sole:'#8b8fa0',lace:'#fff',plain:1,hat:'#f3f0e6',hatText:'',brow:'#8c8c8c',stache:'#d9d5cc'},
+ waiter:{top:'#2f2a3c',mark:'#201c2a',pants:'#2f2a3c',skin:'#f3c9a5',shade:'#dfa682',shoe:'#201c2a',sole:'#8b8fa0',lace:'#fff',plain:1,hat:'#2b2333',topHat:1,brow:'#2b2333',stache:'#2b2333'}};
 const stripes=(c,P,h)=>{if(!P.stripe)return;c.fillStyle=P.stripe;if(P.vert){for(let x=0;x<1200;x+=92)c.fillRect(x,-100,42,h*.62+60);return}for(let y=40;y<h*.62;y+=92)c.fillRect(-300,y,1800,44)};
 function bodyV(c,o){const B=BODY[o.pose],P=PAL[o.who];
  for(const[n,S]of B.shapes)if(n==='sil')dr(c,P.top,c=>S.forEach(q=>curve(c,q)),18);
@@ -50,7 +54,9 @@ function headV(c,o){const P=PAL[o.who],z=o.who==='zuk',t=o.t,e=o.e||0,m=o.mood||
  const by={angry:-60,calm:-82,shock:-132,happy:-98,sad:-96}[m]??-84;
  if(z&&!wide)dr(c,null,c=>{const d=m==='angry'?26:m==='sad'?-22:4;c.moveTo(-48,by-d*.7);c.quadraticCurveTo(80,by+d+8,198,by-d*.3+14)},38);
  else for(const[a,b,k]of[[-34,72,-1],[106,186,1]]){const d=m==='angry'?-20*k:m==='sad'?16*k:0;dr(c,null,c=>{c.moveTo(a,by+(k<0?-d:d)+10);c.quadraticCurveTo((a+b)/2,by-18,b,by+(k<0?d:-d)+10)},z?28:P.brow?28:15,z?INKD:P.brow||'#b98a2c')}
- if(P.hat){dr(c,P.hat,c=>{c.moveTo(-214,-62);c.bezierCurveTo(-222,-300,190,-330,204,-96);c.quadraticCurveTo(0,-158,-214,-62);c.closePath()},10);dr(c,P.hat,c=>{c.moveTo(10,-128);c.quadraticCurveTo(150,-168,296,-104);c.quadraticCurveTo(318,-80,280,-78);c.quadraticCurveTo(160,-122,10,-128);c.closePath()},10);if(P.hatText){c.save();c.fillStyle='#fff';c.font='900 72px Poppins';c.textAlign='center';c.translate(60,-168);c.rotate(-.04);if(o.flip)c.scale(-1,1);c.fillText(P.hatText,0,0);c.restore()}}
+ if(P.topHat){dr(c,'#2b2333',c=>{c.moveTo(-176,-120);c.lineTo(-204,-452);c.quadraticCurveTo(0,-496,204,-452);c.lineTo(182,-120);c.closePath()},10,o.lit?'#ffd23e':'#171320');dr(c,'#e2574f',c=>{c.moveTo(-180,-150);c.quadraticCurveTo(0,-196,186,-150);c.lineTo(182,-104);c.quadraticCurveTo(0,-150,-176,-104);c.closePath()},8);dr(c,'#2b2333',c=>c.ellipse(4,-104,290,38,0,0,7),10,'#171320');
+  c.save();c.translate(0,-300);if(o.flip)c.scale(-1,1);c.font='900 156px Poppins';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';if(o.lit){c.lineWidth=30;c.strokeStyle='#e2574f';c.strokeText('1908',0,8);c.fillStyle=Math.sin(t*24)>-.6?'#ffe98a':'#fff'}else c.fillStyle='#57506a';c.fillText('1908',0,8);c.restore()}
+ else if(P.hat){dr(c,P.hat,c=>{c.moveTo(-214,-62);c.bezierCurveTo(-222,-300,190,-330,204,-96);c.quadraticCurveTo(0,-158,-214,-62);c.closePath()},10);dr(c,P.hat,c=>{c.moveTo(10,-128);c.quadraticCurveTo(150,-168,296,-104);c.quadraticCurveTo(318,-80,280,-78);c.quadraticCurveTo(160,-122,10,-128);c.closePath()},10);if(P.hatText){c.save();c.fillStyle='#fff';c.font='900 72px Poppins';c.textAlign='center';c.translate(60,-168);c.rotate(-.04);if(o.flip)c.scale(-1,1);c.fillText(P.hatText,0,0);c.restore()}}
  // nose
  dr(c,P.skin,c=>{c.moveTo(84,32);c.quadraticCurveTo(z?126:116,56,96,72);c.quadraticCurveTo(84,78,74,68)},8);
  // mouth: shape follows the voice

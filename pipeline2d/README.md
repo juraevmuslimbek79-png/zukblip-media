@@ -1,3 +1,6 @@
+# NEWEST 2D TEMPLATE (2027-01-01, "balldrop"): copy puppet/balldrop.html
+- puppet/set_city2d.js = night city cityBg(t,{old,yr,ex}) (today or 1900s), crowdN(), crystal() and oldball(), timeball(), harborBg(), roofTop(), seaShip(), clockF(), room() (1900s office/workshop), firework(), rocket(), embers(), flame(), confetti(), mamm(). duo.js got new people: elec, city, sailor, waiter (top hat that lights up with lit). Audio: pipeline/aud_balldrop.py. Topic lesson: "hidden reason behind a familiar thing" beats one-off anecdotes (mud 2.3k, marathon, pirates, curveball vs. 1-1.2k).
+
 # NEWEST 2D TEMPLATE (2026-12-30, "snowplow"): copy puppet/snowplow.html
 - puppet/common2d.js = shared cam(), sign(), steam(), captions, SUBSCRIBE, renderAt (page only defines SC, HOT, SUBT). puppet/set_snow2d.js = snowy football stadium snowBg(), goalpost(), player() (helmeted, col/num/run/rot/arms), tractor() with spinning brush, football(), patch(), flakes(). duo.js got new people: inm (striped shirt), coach, ref. Audio: pipeline/aud_snowplow.py. If retime.py gets HTTP 429 from Hugging Face, skip it: the vo_build2.py word times are good enough.
 
