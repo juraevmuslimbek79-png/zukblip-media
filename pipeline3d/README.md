@@ -1,3 +1,13 @@
+# NEW FORMAT FOR EVERY DAY (owner's decision, 2027-01-02) - OVERRIDES the 2D/3D rotation, SCRIPTS, Zuk and "Why They..." rules below
+The owner rejected the explainer videos ("those don't work at all") and sent five reels as the model. What they share: NO voice-over, NO explaining, one simple crazy physical action that anyone understands on mute, usually first person (POV), one continuous run, natural sound only, 9-30 s, realistic 3D, and something that keeps escalating.
+- Formula: one rule on screen ("Every board is 10x higher") + a big live counter + 4-5 levels, each far bigger than the last + the biggest level is the longest and the best looking + a "next level?" tease at the end that loops to the start.
+- Working example and template: pipeline3js/dive/ (high dive 10 / 100 / 1,000 / 10,000 ft; finished video videos/dive10x.mp4). Setup: copy the folder to /home/claude/dive, `npm init -y; npm i three esbuild`, copy pipeline/Poppins-Bold.ttf, `bash b.sh 0.1,3.9,13` = stills + sheet a.jpg; full render: two `node shot.js f 1080 all a b 30` halves in parallel, ~1.6 s/frame; sound: aud.py (all synthesized).
+- Reusable from it: 6 km town with streets, houses, river, woods, downtown, beach, sea, piers, boats; pool with refracting water; lattice tower; clouds to fall through; POV body with arms and legs; speed blur; underwater bubbles; counter text.
+- New idea every day, never the same action twice in two weeks, never a shot-by-shot copy of somebody's video (the owner's references: trampoline bounces, motorbike over growing pits, drifting car under a plane, water slide to a stone giant). Ideas: slide length, swing height, ramp jump, zip line, sled run, stairs, elevator drop, paper plane, snowball that grows, domino size, balloon count, river depth, wave height, trampoline size, tunnel width, bridge width.
+- Frame 0 is already the action. Camera: real height and lens, room around the subject, no crowding. No blood, no injuries; a comic soft ending.
+- Not political, no military recruitment jokes, no known characters, no brands.
+- Save "style": "pov" in posted.json.
+
 # STYLE ROTATION (owner's decision, 2026-12-28): one day 2D, next day 3D
 Last "style" in posted.json is "3d" -> today is 2D: follow pipeline2d/README.md. Last is "2d" -> today is 3D: follow pipeline3js/README.md (owner's decision, 2026-12-29: new high-quality three.js look; it replaces LOOK 5.6 and the Blender recipe below). Save "style" with every new entry.
 Zuk's approved look and the current recipe are in puppet/README.md: READ IT FIRST, it overrides the character and look notes below.
