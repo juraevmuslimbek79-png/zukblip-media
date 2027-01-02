@@ -27,3 +27,10 @@ Sunny Florida ballpark: wooden grandstand with bunting and waving flags, 330 pal
 - plane.js: detailed open pusher biplane PL (plane(pos,[yaw,pitch,roll],t)), seated pilot RUTH with goggles and flying scarf, wicker basket, grapefruit GF, wedges() + drops() burst, peel hat HAT, half fruit HALF.
 - zk(...,{wet:1}) = Zuk covered in juice splats (wetT paints them on his picture); {tilt:.35} for shots from above; lens(t) = juice on the camera glass.
 - Falling hero object: dist 2 m from the camera, below the sign (sign covers y 230-400 of 1920).
+
+# 1911 CITY BALLPARK + RUNNING ZUK TEMPLATE (2027-01-02): pipeline3js/stealfirst/ (BEST START for sports stories)
+Start: setup.sh <name>, copy potato/* (with tex/) then stealfirst/* over the work folder (world/actors/sets.js are already final: no patch.py run needed), fix the cd path in b.sh, edit story.js (shots) + signs.js, `bash b.sh 0,1.5,3`.
+- zrun(pose,pos,h,t,{ph,lean,flip,S,L}) = Zuk RUNS: his own picture from the hem up, drawn swinging legs, his own boots. ph = stride phase (t*3 = sprint), flip = run to screen left. Returns the same hand function as zk().
+- Cast: P1-P4 (white/blue), CAT catcher, MGR big angry manager, UMP umpire, BUD + BAT (grey/red). trail(f,t,t0) = dust behind a runner, arrow(k,a,b,hi,u,t) = marching dashed arrows for an aerial plan shot, steam() = angry steam, BAG = '1ST' base, BN = rule banner.
+- Look at +z so the full grandstand is behind the action (screen right = -x). Keep feet above y 1300 of 1920 in running shots (the caption covers y 1290-1400).
+- Scoreboard at (-20,11,-66): trees near it are removed. ~3 s/frame at 1080.
